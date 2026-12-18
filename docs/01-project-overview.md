@@ -203,6 +203,7 @@ To keep specifications modular and actionable, the `docs/` folder follows a laye
 3. **`03-tenant-layer-specifications.md`** *(Done)* — Tenant Customer Portal: chatbots purchased, total money spent & billing, pending requests/approvals center, analytics, and security.
 4. **`04-backend-layer-specifications.md`** *(Done)* — Node.js/TypeScript microservices (Gateway, Identity, Control Plane/Provisioner, Billing, Outbox/Audit) + PostgreSQL 17/PgBouncer/Redis/RabbitMQ/MinIO layer.
 5. **`05-ai-layer-specifications.md`** *(Done)* — Separate Python/FastAPI AI Server cluster: RAG Ingestion Worker, AI Chat Orchestrator, ChameleonAI MCP Server, guardrails, and RAGAS evaluation.
-6. **`06-user-and-widget-layer-specifications.md`** *(Next)* — End-user Hosted Chat App & Embeddable Widget architecture, dynamic CSS theming, formatting renderer, origin handshake, and SSE streaming.
-7. **`07-database-and-tenancy-specifications.md`** — Complete SQL schemas (`platform_control_db`, `shared_data_plane_db`, `tenant_template_db`), RLS policies, `pgcrypto` hash-chaining, Hybrid RRF queries, PgBouncer, and benchmarks.
-8. **`08-implementation-roadmap.md`** — Phased build milestones and verification suite (RLS leak tests, chaos/DLQ tests, `EXPLAIN ANALYZE` benchmarks).
+6. **`06-packages-and-dependencies.md`** *(Done)* — Complete categorized package list (Frontend, Backend, DB, AI/RAG/MCP) with exact installation commands.
+7. **`07-user-and-widget-layer-specifications.md`** *(Next)* — End-user Hosted Chat App & Embeddable Widget architecture, dynamic CSS theming, formatting renderer, origin handshake, and SSE streaming.
+8. **`08-database-and-tenancy-specifications.md`** — Complete SQL schemas (`platform_control_db`, `shared_data_plane_db`, `tenant_template_db`), RLS policies, `pgcrypto` hash-chaining, Hybrid RRF queries, PgBouncer, and benchmarks.
+9. **`09-implementation-roadmap.md`** — Phased build milestones and verification suite (RLS leak tests, chaos/DLQ tests, `EXPLAIN ANALYZE` benchmarks).
