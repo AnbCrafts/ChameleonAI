@@ -4,6 +4,11 @@ import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import sensible from '@fastify/sensible';
 import { ulid } from 'ulid';
+import { registerErrorHandlers } from './src/middlewares/errorHandler.middleware.js';
+import { systemRoutes } from './src/routes/system.routes.js';
+import { authRoutes } from './src/routes/auth.routes.js';
+import { superAdminRoutes } from './src/routes/superAdmin.routes.js';
+import { closeAllPools } from './src/db/pools.db.js';
 
 const PORT = Number(process.env.PORT ?? 4000);
 const HOST = process.env.HOST ?? '0.0.0.0';
@@ -47,34 +52,20 @@ app.addHook('onSend', async (request, reply, payload) => {
   return payload;
 });
 
-// Health & readiness probe
-app.get('/health', async (request) => {
-  return {
-    status: 'ok',
-    service: 'chameleonai-backend',
-    environment: NODE_ENV,
-    correlationId: request.id,
-    uptimeSeconds: Math.round(process.uptime()),
-    timestamp: new Date().toISOString(),
-  };
-});
+// Register centralized error & 404 handlers
+registerErrorHandlers(app);
 
-// Sample tenant-aware status route (preview of Gateway slug resolution)
-app.get('/v1/bots/:slug/ping', async (request) => {
-  const { slug } = request.params;
-  return {
-    ok: true,
-    botSlug: slug,
-    message: `ChameleonAI backend bootstrap is ready for tenant '${slug}'.`,
-    correlationId: request.id,
-  };
-});
+// Register routes
+await app.register(systemRoutes);
+await app.register(authRoutes);
+await app.register(superAdminRoutes);
 
 // Graceful shutdown so active connections & DB pools drain cleanly
 const shutdown = async (signal) => {
   app.log.info({ signal }, 'Received shutdown signal, closing Fastify server...');
   try {
     await app.close();
+    await closeAllPools();
     app.log.info('Server closed cleanly.');
     process.exit(0);
   } catch (err) {

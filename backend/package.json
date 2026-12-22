@@ -36,6 +36,7 @@
     "kysely": "^0.29.10",
     "lru-cache": "^11.6.0",
     "node-pg-migrate": "^9.0.1",
+    "nodemailer": "^10.6.8",
     "otplib": "^13.6.0",
     "pg": "^8.23.1",
     "pg-format": "^1.0.4",
